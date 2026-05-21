@@ -11,7 +11,7 @@ const CreateSnippetpage=()=>{
        "use server"
      const title=FormData.get("title") as string
      const code=FormData.get("code") as string
-     const snippet=await prisma.snippets.create({
+     const snippet=await prisma.snippet.create({
       data:{
         title,
         code
