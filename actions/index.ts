@@ -4,23 +4,24 @@ import { redirect } from "next/navigation";
 import {revalidatePath} from "next/cache";
 import prisma from "@/lib/prisma";
  
-export const saveSnippet = async (id: number, code: string) => {
+export const saveSnippet = async(id:number,code:string)=>{
     await prisma.snippet.update({
-        where: {
+        where:{
             id
         },
-        data: {
+        data:{
             code
         }
     });
- 
     revalidatePath(`/snippet/${id}`);
     redirect(`/snippet/${id}`);
 }
 
-export const deleteSnippet = async (id: number) => {
+export const deleteSnippet=async(id:number)=>{
     await prisma.snippet.delete({
-        where: { id }
+        where:{ 
+            id 
+        }
     }); 
     revalidatePath("/");
     redirect("/");
