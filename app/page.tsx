@@ -2,6 +2,8 @@ import { Button } from "@/components/ui/button";
 import prisma from "@/lib/prisma";
 import Link from "next/link";
 
+//export const dynamic="force-dynamic"//Disable Caching
+export const revalidate=0;//Disable Caching
 export default async function Home() {
   const snippets = await prisma.snippet.findMany();
   return (
